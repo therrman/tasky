@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasky — Privacy Policy</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+         max-width: 680px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.15rem; margin-top: 2em; }
+  code { background: #f2f2f2; padding: 0.1em 0.4em; border-radius: 4px; }
+  footer { margin-top: 3em; color: #666; font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<h1>Tasky — Privacy Policy</h1>
+<p><em>Last updated: 2026-07-28</em></p>
+
+<p>Tasky is a free, open-source macOS desktop application that lets you view and edit your
+Google Tasks. This page explains what data Tasky accesses and how it is handled.</p>
+
+<h2>What Tasky accesses</h2>
+<p>When you sign in, Tasky requests the <code>https://www.googleapis.com/auth/tasks</code>
+Google OAuth scope. This scope allows Tasky to read and write your Google Tasks task lists and
+tasks (titles, notes, due dates, completion status) on your behalf. Tasky does not request
+access to any other Google data — not your email, contacts, calendar, files, or anything else.</p>
+
+<h2>Where your data goes</h2>
+<p>Tasky talks directly to Google's own servers (<code>tasks.googleapis.com</code> and Google's
+OAuth endpoints) over an encrypted connection. There is no server operated by the Tasky
+developer in between. Your task data is never sent anywhere except to Google, by Google's own
+API, initiated by actions you take in the app.</p>
+
+<h2>What Tasky stores on your Mac</h2>
+<ul>
+  <li>A Google OAuth <strong>refresh token</strong> is stored in your Mac's Keychain, so you
+    don't have to sign in every time you open the app. It is stored locally only — it is never
+    transmitted anywhere except back to Google to obtain a fresh access token.</li>
+  <li>Your access token, task data, and app preferences (like your chosen filters, sort order,
+    and language) are kept only in memory or in your local macOS preferences
+    (<code>~/Library/Preferences</code>) — never uploaded anywhere.</li>
+</ul>
+
+<h2>What Tasky does <em>not</em> do</h2>
+<p>Tasky has no analytics, no crash reporting, no advertising, and no third-party trackers of
+any kind. The developer does not operate any backend server and has no way to see your tasks or
+any other data.</p>
+
+<h2>Revoking access</h2>
+<p>You can disconnect Tasky from your Google account at any time in two ways:</p>
+<ul>
+  <li>Click <strong>Sign out</strong> in Tasky — this removes the locally stored refresh token.</li>
+  <li>Visit <a href="https://myaccount.google.com/permissions">Google Account → Security → Third-party access</a>
+    and remove Tasky's access — this revokes the token on Google's side too.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>Questions about this policy can be sent to <strong>tom@heroltice.net</strong>.</p>
+
+<footer>Tasky is an independent, unofficial application and is not affiliated with or endorsed
+by Google.</footer>
+
+</body>
+</html>

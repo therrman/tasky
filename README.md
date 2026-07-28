@@ -1,0 +1,119 @@
+# Tasky
+
+A macOS (and cross-platform) desktop app for your Google Tasks, built with C++ and Qt6/QML.
+Sign in with your Google account to view, create, edit, check off, and organize your tasks and
+task lists, with smart filters, search, sorting, and a multi-language UI (Czech, English, German,
+Spanish, Slovak).
+
+## Prerequisites
+
+```sh
+brew install qt qtkeychain cmake
+```
+
+`qt` installs a full Qt6 (Quick, Network, NetworkAuth, etc.) via Homebrew. `qtkeychain` provides
+secure, cross-platform storage of the OAuth refresh token (macOS Keychain / Windows Credential
+Manager / Linux Secret Service).
+
+## Google Cloud Console setup (one-time)
+
+The app needs its own OAuth client to talk to the Google Tasks API on your behalf.
+
+1. Go to https://console.cloud.google.com/ and create a new project (or pick an existing one).
+2. Open **APIs & Services → Library**, search for **Google Tasks API**, and click **Enable**.
+3. Open **APIs & Services → OAuth consent screen**.
+   - User type: **External** is fine for personal use — it only needs to work for your own
+     Google account, and as long as it stays in **Testing** mode no Google verification review
+     is required.
+   - Fill in the required app name/support email fields.
+   - Under **Test users**, add your own Google account email.
+4. Open **APIs & Services → Credentials → Create Credentials → OAuth client ID**.
+   - Application type: **Desktop app**.
+   - Give it any name (e.g. "Tasky Desktop").
+   - After creation, note the **Client ID** and **Client Secret**.
+5. Copy `config/credentials.json.example` to `config/credentials.json` and fill in the two
+   values:
+
+   ```json
+   {
+     "client_id": "xxxxxxxx.apps.googleusercontent.com",
+     "client_secret": "xxxxxxxx"
+   }
+   ```
+
+   `config/credentials.json` is git-ignored — it's specific to your machine/account and should
+   never be committed.
+
+## Building
+
+```sh
+cmake -S . -B build \
+  -DCMAKE_PREFIX_PATH="$(brew --prefix qt);$(brew --prefix qtkeychain)" \
+  -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+```
+
+## Running
+
+```sh
+open build/Tasky.app
+```
+
+or, to see console output/logs while developing:
+
+```sh
+./build/Tasky.app/Contents/MacOS/Tasky
+```
+
+On first launch, click **Sign in with Google**, approve access in the browser window that
+opens, and the app will load your task lists and tasks. On subsequent launches it signs in
+silently using the refresh token stored in Keychain.
+
+## Publishing for public use (Google OAuth verification)
+
+While the OAuth consent screen is in **Testing** mode, only Google accounts you've explicitly
+added as **Test users** (max 100) can sign in — anyone else hits `Error 403: access_denied`.
+To let anyone sign in, without a test-user cap or the "Google hasn't verified this app" warning,
+the OAuth consent screen needs to be published and verified by Google. This is free, but is a
+review process only you can start and complete (it needs access to your Google Cloud project).
+
+1. **Host the privacy policy.** Google requires a publicly reachable privacy policy URL before
+   it will accept a verification submission. `docs/privacy-policy.html` in this repo is a ready
+   draft — **fill in your contact email** in it first. The easiest free hosting option if this
+   project is (or becomes) a GitHub repo: enable **Settings → Pages → Deploy from branch →
+   `main` / `docs`** on the repo, which publishes `docs/privacy-policy.html` at
+   `https://<your-github-username>.github.io/<repo-name>/privacy-policy.html`.
+
+2. **Fill in the OAuth consent screen.** In [Google Cloud Console](https://console.cloud.google.com/)
+   → **APIs & Services → OAuth consent screen → Edit app**, fill in:
+   - **App logo** — optional but recommended; the app icon at `assets/icon/AppIcon.iconset/icon_512x512.png` works well.
+   - **Application home page** — a link to wherever you're hosting/announcing the app.
+   - **Application privacy policy link** — the GitHub Pages URL from step 1.
+   - **Authorized domains** — the domain from that URL (e.g. `github.io`).
+   - **Developer contact information** — your email.
+
+3. **Publish the app.** Still on the OAuth consent screen, click **Publish App** (moves it from
+   Testing to Production). Because Tasky requests the `https://www.googleapis.com/auth/tasks`
+   scope — classified by Google as a *sensitive* (not *restricted*) scope — publishing will
+   prompt you to **submit for verification** rather than going live immediately.
+
+4. **Submit for verification.** Google's verification form will ask for a written justification
+   for each requested scope. For the `tasks` scope, something like this works well:
+
+   > Tasky is a native desktop client for Google Tasks. It requests the `tasks` scope so users
+   > can view, create, edit, complete, delete, and reorganize their own Google Tasks task lists
+   > and tasks directly from the app — this is the app's entire purpose, so read/write access to
+   > tasks is required.
+
+   Google may also ask for a short **screen-recording video** showing: the OAuth consent screen
+   appearing during sign-in, you granting the `tasks` scope, and the app then using that access
+   (e.g. listing tasks, checking one off). A 1–2 minute unedited screen recording is sufficient.
+
+5. **Wait for review.** Google states sensitive-scope verification typically takes a few days to
+   a few weeks. You'll get email updates at the developer contact address, and may be asked
+   follow-up questions. Once approved, the "unverified app" warning and the test-user limit are
+   both gone — any Google account can sign in.
+
+Note: publishing/verification is entirely separate from **code-signing the macOS app itself**
+(see below) — they solve two different trust problems (Google trusting the OAuth client vs.
+macOS Gatekeeper trusting the binary).

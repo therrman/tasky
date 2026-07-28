@@ -1,0 +1,8 @@
+build/
+build-release/
+vcpkg_installed/
+CMakeUserPresets.json
+config/credentials.json
+.DS_Store
+*.qmlc
+*.jsc
