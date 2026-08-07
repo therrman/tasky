@@ -10,6 +10,7 @@
 <meta property="og:description" content="Tasky is a free desktop application for macOS that lets you view, create, edit, and organize your Google Tasks task lists and tasks.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tasky.heroltice.net/">
+<meta property="og:site_name" content="Tasky">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
          max-width: 680px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1a1a1a; }
@@ -47,9 +48,13 @@ available in five languages (English, Czech, German, Spanish, Slovak).</p>
   <li>Secure sign-in via Google OAuth; your tasks are never sent anywhere but Google</li>
 </ul>
 
-<h2>Privacy</h2>
-<p>See the <a href="privacy-policy.html">privacy policy</a> for details on what Tasky accesses
-and how your data is handled.</p>
+<h2>Why Tasky asks for access to your Google Tasks</h2>
+<p>When you sign in, Tasky requests the <code>https://www.googleapis.com/auth/tasks</code> Google
+OAuth scope. Tasky needs this because reading and writing your Google Tasks task lists and tasks
+is the entire purpose of the app — without it, Tasky could not display, create, edit, complete,
+or reorganize your tasks. Tasky does not request any other Google data (no email, contacts,
+calendar, or files). See the <a href="privacy-policy.html">privacy policy</a> for full details on
+what Tasky accesses and how your data is handled.</p>
 
 <footer>Tasky is an independent, unofficial application and is not affiliated with or endorsed
 by Google.</footer>
