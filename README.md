@@ -77,19 +77,23 @@ To let anyone sign in, without a test-user cap or the "Google hasn't verified th
 the OAuth consent screen needs to be published and verified by Google. This is free, but is a
 review process only you can start and complete (it needs access to your Google Cloud project).
 
-1. **Host the privacy policy.** Google requires a publicly reachable privacy policy URL before
-   it will accept a verification submission. `docs/privacy-policy.html` in this repo is a ready
-   draft — **fill in your contact email** in it first. The easiest free hosting option if this
-   project is (or becomes) a GitHub repo: enable **Settings → Pages → Deploy from branch →
-   `main` / `docs`** on the repo, which publishes `docs/privacy-policy.html` at
-   `https://<your-github-username>.github.io/<repo-name>/privacy-policy.html`.
+1. **Host the home page and privacy policy on a domain you own.** Google's verification checks
+   that you can prove ownership of the home page/privacy-policy domain in Google Search Console —
+   `github.io` doesn't qualify since you don't own that domain. This repo's GitHub Pages site
+   (`docs/index.html`, `docs/privacy-policy.html`) is configured with a custom domain via
+   `docs/CNAME` and is served at **`https://tasky.heroltice.net/`**. To point a domain you own at
+   it: add a `CNAME` DNS record (`tasky` → `<your-github-username>.github.io.`), enable
+   **Settings → Pages → Deploy from branch → `main` / `docs`** with that custom domain, then
+   verify the domain (not just the subdomain — verify the whole apex, e.g. `heroltice.net`) as a
+   **Domain property** in [Google Search Console](https://search.google.com/search-console) via
+   the DNS `TXT` record it gives you.
 
 2. **Fill in the OAuth consent screen.** In [Google Cloud Console](https://console.cloud.google.com/)
    → **APIs & Services → OAuth consent screen → Edit app**, fill in:
    - **App logo** — optional but recommended; the app icon at `assets/icon/AppIcon.iconset/icon_512x512.png` works well.
-   - **Application home page** — a link to wherever you're hosting/announcing the app.
-   - **Application privacy policy link** — the GitHub Pages URL from step 1.
-   - **Authorized domains** — the domain from that URL (e.g. `github.io`).
+   - **Application home page** — `https://tasky.heroltice.net/`.
+   - **Application privacy policy link** — `https://tasky.heroltice.net/privacy-policy.html`.
+   - **Authorized domains** — the verified apex domain (e.g. `heroltice.net`).
    - **Developer contact information** — your email.
 
 3. **Publish the app.** Still on the OAuth consent screen, click **Publish App** (moves it from
