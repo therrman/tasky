@@ -97,26 +97,28 @@ review process only you can start and complete (it needs access to your Google C
    - **Developer contact information** — your email.
 
 3. **Publish the app.** Still on the OAuth consent screen, click **Publish App** (moves it from
-   Testing to Production). Because Tasky requests the `https://www.googleapis.com/auth/tasks`
-   scope — classified by Google as a *sensitive* (not *restricted*) scope — publishing will
-   prompt you to **submit for verification** rather than going live immediately.
+   Testing to Production). This triggers a **branding verification** review (app name, logo, home
+   page, and privacy policy link all need to check out) — tracked under **Verification Center** in
+   the left nav, alongside a separate **Data access status**. In practice, `https://www.googleapis.
+   com/auth/tasks` turned out *not* to be classified as a sensitive/restricted scope, so "Data
+   access status" showed "Verification is not required" with no scope-justification form or
+   screen-recording video needed — only the branding review applied.
 
-4. **Submit for verification.** Google's verification form will ask for a written justification
-   for each requested scope. For the `tasks` scope, something like this works well:
-
-   > Tasky is a native desktop client for Google Tasks. It requests the `tasks` scope so users
-   > can view, create, edit, complete, delete, and reorganize their own Google Tasks task lists
-   > and tasks directly from the app — this is the app's entire purpose, so read/write access to
-   > tasks is required.
-
-   Google may also ask for a short **screen-recording video** showing: the OAuth consent screen
-   appearing during sign-in, you granting the `tasks` scope, and the app then using that access
-   (e.g. listing tasks, checking one off). A 1–2 minute unedited screen recording is sufficient.
-
-5. **Wait for review.** Google states sensitive-scope verification typically takes a few days to
-   a few weeks. You'll get email updates at the developer contact address, and may be asked
-   follow-up questions. Once approved, the "unverified app" warning and the test-user limit are
-   both gone — any Google account can sign in.
+4. **Wait for the branding review**, and in the meantime make sure the home page/privacy-policy
+   domain is actually crawlable by Google:
+   - A brand-new custom domain (like a freshly pointed subdomain) can take Google's own systems
+     up to ~24h to process even in Search Console itself — "Request Indexing" may reply "data is
+     being processed, try again in about a day" until then.
+   - `docs/sitemap.xml` and `docs/robots.txt` are included to help Google discover/index the pages
+     faster once the domain settles.
+   - If branding verification keeps returning the *same* rejection ("home page doesn't explain
+     the purpose", "app name doesn't match") even after fixing the page content and resubmitting,
+     that's a strong signal the checker is reading a stale/not-yet-indexed copy of the page rather
+     than a real content problem — the fix is patience, not more page edits.
+   - Once approved, check **Audience** → **Publishing status** reads **In production**, and
+     **Verification Center** shows both Branding and Data access as clear. At that point the
+     "unverified app" warning and the 100-test-user cap are both gone — any Google account can
+     sign in.
 
 Note: publishing/verification is entirely separate from **code-signing the macOS app itself**
 (see below) — they solve two different trust problems (Google trusting the OAuth client vs.
