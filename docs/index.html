@@ -3,15 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tasky</title>
+<title>Tasky – native Google Tasks app for macOS</title>
 <meta name="description" content="Tasky is a free desktop application for macOS that lets you view, create, edit, and organize your Google Tasks task lists and tasks.">
 <meta name="application-name" content="Tasky">
-<meta property="og:title" content="Tasky">
+<meta property="og:title" content="Tasky – native Google Tasks app for macOS">
+<meta property="og:image" content="https://tasky.heroltice.net/screenshot.png">
 <meta property="og:description" content="Tasky is a free desktop application for macOS that lets you view, create, edit, and organize your Google Tasks task lists and tasks.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tasky.heroltice.net/">
 <meta property="og:site_name" content="Tasky">
 <link rel="canonical" href="https://tasky.heroltice.net/">
+<link rel="icon" type="image/png" href="icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tasky",
+  "description": "Tasky is a free desktop application for macOS that lets you view, create, edit, and organize your Google Tasks task lists and tasks.",
+  "url": "https://tasky.heroltice.net/",
+  "image": "https://tasky.heroltice.net/icon.png",
+  "screenshot": "https://tasky.heroltice.net/screenshot.png",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "macOS",
+  "softwareVersion": "1.0",
+  "downloadUrl": "https://github.com/therrman/tasky/releases/latest",
+  "inLanguage": ["en", "cs", "de", "es", "sk"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
          max-width: 680px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1a1a1a; }
@@ -23,11 +43,18 @@
          background: #1a1a1a; color: #fff; text-decoration: none; font-weight: 600; }
   .cta.secondary { background: #f2f2f2; color: #1a1a1a; }
   ul { padding-left: 1.2em; }
+  .logo { width: 96px; height: 96px; display: block; margin-bottom: 0.5em; }
+  h3 { font-size: 1rem; margin-bottom: 0.2em; }
+  kbd { background: #f2f2f2; border: 1px solid #ddd; border-radius: 4px; padding: 0 0.35em; font-family: inherit; font-size: 0.9em; }
+  figure { margin: 1.5em 0; }
+  figure img { max-width: 100%; height: auto; display: block; }
+  figcaption { color: #666; font-size: 0.85em; margin-top: 0.4em; }
   footer { margin-top: 3em; color: #666; font-size: 0.85em; }
 </style>
 </head>
 <body>
 
+<img class="logo" src="icon.png" width="96" height="96" alt="Tasky app icon">
 <h1>Tasky</h1>
 <p class="tagline">Tasky is a free desktop application for macOS that lets you view, create, edit,
 and organize your Google Tasks task lists and tasks.</p>
@@ -39,6 +66,12 @@ available in five languages (English, Czech, German, Spanish, Slovak).</p>
 
 <a class="cta" href="https://github.com/therrman/tasky/releases/latest">Download for macOS</a>
 <a class="cta secondary" href="https://github.com/therrman/tasky">View source on GitHub</a>
+
+<figure>
+  <img src="screenshot.png" width="1236" height="860"
+       alt="Tasky main window on macOS: a sidebar with the smart lists All, Today, Tomorrow and No due date above the user's Google Tasks lists, and the Today view showing two incomplete tasks with their due dates, status filters, sorting and a search field">
+  <figcaption>The Tasky main window with the Today smart list, shown here with the Czech interface.</figcaption>
+</figure>
 
 <h2>Features</h2>
 <ul>
@@ -56,6 +89,55 @@ is the entire purpose of the app — without it, Tasky could not display, create
 or reorganize your tasks. Tasky does not request any other Google data (no email, contacts,
 calendar, or files). See the <a href="privacy-policy.html">privacy policy</a> for full details on
 what Tasky accesses and how your data is handled.</p>
+
+<h2>How to install Tasky on your Mac</h2>
+<ol>
+  <li>Download the latest <code>Tasky-1.0.dmg</code> from the
+      <a href="https://github.com/therrman/tasky/releases/latest">GitHub releases page</a>.</li>
+  <li>Open the disk image and drag <strong>Tasky</strong> into your <strong>Applications</strong> folder.</li>
+  <li>The first time you launch it, right-click the app and choose <strong>Open</strong>. Tasky is
+      a free hobby project and is not signed with a paid Apple Developer certificate, so macOS
+      shows an “unidentified developer” warning once.</li>
+  <li>Click <strong>Sign in with Google</strong> and approve access in the browser window that
+      opens. Your task lists load right away, and Tasky signs in silently on every later launch.</li>
+</ol>
+
+<h2>How Tasky works</h2>
+<p>The sidebar has two sections. <strong>Smart lists</strong> — All, Today, Tomorrow and No due
+date — combine tasks from every list in your account. <strong>Your lists</strong> are the actual
+Google Tasks lists, each with a badge showing how many tasks are still incomplete.</p>
+<p>Above the tasks you can filter by status (all, incomplete, completed), keep incomplete tasks
+on top, and sort by due date in either direction. Search (<kbd>⌘F</kbd>) matches task titles and
+notes and ignores accents and letter case, so “cafe” also finds “café”.</p>
+<p>Tasky opens locked to prevent accidental changes. Unlock it (<kbd>⌘L</kbd>) to check tasks
+off, edit a title, notes or due date, move a task to another list, delete it, or create a new
+one (<kbd>⌘N</kbd>). Lists can be created, renamed and deleted the same way. <kbd>⌘R</kbd>
+refreshes from Google, and the Dock icon shows how many tasks are due today.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is Tasky free?</h3>
+<p>Yes. Tasky is free, and its full source code is public
+<a href="https://github.com/therrman/tasky">on GitHub</a>. There are no ads, accounts or subscriptions.</p>
+
+<h3>Is there an official Google Tasks app for Mac?</h3>
+<p>Google offers Google Tasks on the web and on mobile, but not as a desktop app for macOS. Tasky
+is an independent desktop client that works with the same task lists through the official Google
+Tasks API, so everything you change in Tasky shows up in Google Tasks on your phone, in Gmail and
+in Google Calendar.</p>
+
+<h3>Where are my tasks stored?</h3>
+<p>Only in your Google account. Tasky talks directly to Google from your Mac; there is no Tasky
+server in between. The sign-in token is kept in the macOS Keychain. See the
+<a href="privacy-policy.html">privacy policy</a> for details.</p>
+
+<h3>Which languages does Tasky support?</h3>
+<p>English, Czech, German, Spanish and Slovak. You can switch language at any time from the
+toolbar without restarting the app.</p>
+
+<h3>Does Tasky run on Windows or Linux?</h3>
+<p>Only a macOS build is published. Tasky is written in C++ with Qt6/QML, so it can be built from
+source on other platforms, but those builds are not tested or distributed.</p>
 
 <footer>Tasky is an independent, unofficial application and is not affiliated with or endorsed
 by Google.</footer>
